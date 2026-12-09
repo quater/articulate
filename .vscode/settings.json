@@ -1,0 +1,3 @@
+{
+    "markdown.marp.themes": ["./style/marp-theme.css"]
+}

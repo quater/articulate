@@ -1,0 +1,23 @@
+"""Palette constants (STYLE-GUIDE §4.2), shared by artkit and the object library."""
+NAVY = "#1F3A5F"      # ours: the organisation, its boundaries; outlines, primary text
+NAVY2 = "#3D5A80"     # secondary buildings; our own people in a role
+NAVY3 = "#2B4466"     # brick lines, dark windows, shade
+TEAL = "#2A9D8F"      # the good path, what is provided, healthy capacity
+TEAL_L = "#8FD3C9"    # glass, screens, light accents
+ORANGE = "#F28C28"    # THE accent: the one thing that matters most (max 2 per picture)
+ORANGE_L = "#FFD3A3"  # soft orange (trails, halos)
+BG = "#F7F9FB"        # default background
+GREY_L = "#E2E8F0"    # floors, panels
+GREY = "#CBD5E1"      # dividers, paper lines
+GREY_D = "#64748B"    # secondary text, fences, cables
+METAL = "#94A3B8"     # metal keys, tools, old/legacy things
+WHITE = "#FFFFFF"
+GROUND = "#E6F2EC"    # outdoor ground / "outside the network"
+INSIDE = "#E6EBF2"    # "inside the network" zone
+WOOD = "#C9A27E"      # boxes (artifacts), benches, shacks
+WOOD_D = "#A47E5C"
+LIT = "#FFD98E"       # lit windows
+OK = "#3DBE6A"        # pass / admitted
+BAD = "#D9534F"       # fail / rejected / no-go
+SKIN = "#F2D3B3"      # all heads use this one neutral tone
+TEAMS = ["#2A9D8F", "#7C6FD0", "#6BBF59", "#E07A9B", "#E9B949", "#4F8FD6"]

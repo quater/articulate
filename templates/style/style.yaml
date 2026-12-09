@@ -1,0 +1,42 @@
+# Style "{name}". Fill this in from the brand guidelines, then check it with
+#   ./art style preview {name}      (palette sheet and the object catalogue in .build/style-{name}/)
+# A project uses it with  style: {name}  in scenes.yaml. To make it the default for new
+# projects, put {name} into styles/DEFAULT.
+# Pictures and icons follow style/STYLE-GUIDE.md §4 and are recoloured with the roles below.
+# Anything you leave out keeps the house value (styles/house/style.yaml lists them all).
+name: {name}
+description: "{one line: whose style this is and what it looks like}"
+
+# Colour roles -> brand colours (hex). Map by meaning, not by hue: "navy" is the primary,
+# "orange" is THE accent (used once or twice per picture), "teal" is the positive colour.
+# Shades and highlights follow automatically. Keep ok/bad recognisably green/red.
+colours:
+  navy:     ""   # primary: outlines, the organisation, primary text
+  navy2:    ""   # secondary primary (lighter)
+  navy3:    ""   # dark detail and shade (darker)
+  teal:     ""   # positive / supporting colour
+  teal_l:   ""   # light version of teal
+  orange:   ""   # the single accent colour
+  orange_l: ""   # light version of the accent
+  bg:       ""   # picture background (very light)
+  # grey_l, grey, grey_d, metal, white, ground, inside, wood, wood_d, lit, ok, bad, skin,
+  # team1 ... team6: add them if the brand defines matching colours
+
+# Text the engine sets itself (video titles and captions, deck text)
+text:
+  title:    ""
+  body:     ""
+  subtitle: ""
+  muted:    ""
+
+# Brand font. Put the font files in styles/{name}/fonts/ if the licence allows sharing them
+# with everyone who can read this repository; otherwise put them in styles/{name}/fonts/local/
+# (git ignores it) and tell colleagues where to get them. Without the files, Inter is used.
+font:
+  family: Inter
+  files: {}      # e.g. {Regular: fonts/Brand-Regular.ttf, Medium: fonts/Brand-Medium.ttf, Bold: fonts/Brand-Bold.ttf}
+  # optional: a separate font for video titles and deck headings (pictures keep the font above)
+  # headings: {family: Brand Serif, files: {Regular: fonts/BrandSerif-Regular.ttf, Bold: fonts/BrandSerif-Bold.ttf}}
+
+# Logo on the deck and the video (title slide/scene, or every slide and scene with on: all). SVG or PNG in this folder.
+logo: {}         # e.g. {file: logo.svg, on: title, position: top right, height: 56}

@@ -1,0 +1,82 @@
+/* @theme articulate */
+/* @size 16:9 1280px 720px */
+/* @size 4:3 960px 720px */
+
+/*
+ * articulate theme for Marp (the explainer style).
+ * Use:  marp --theme-set assets/marp-theme.css <project>.md --pdf --allow-local-files
+ * VS Code (Marp extension): add this file to the "markdown.marp.themes" setting.
+ * Slide classes:  title  |  dense (tables with sentences)  |  rules (numbered rules)
+ */
+
+@import 'default';
+
+section {
+  width: 1280px;
+  height: 720px;
+  padding: 64px 78px;
+  font-family: 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 28px;
+  color: #24292f;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+h1, h2 {
+  color: #224466;
+  border: none;
+  padding: 0;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+h1 { font-size: 1.6em; margin: 0 0 0.45em; }
+h2 { font-size: 1.25em; margin: 0 0 0.35em; }
+
+p { margin: 0.35em 0 0; line-height: 1.35; }
+img { background: transparent; }
+
+/* page number */
+section::after { color: #8a94a6; font-size: 0.65em; }
+
+/* tables */
+section table {
+  display: table;
+  width: auto;
+  max-width: 100%;
+  margin: 0.3em auto 0;
+  border-collapse: collapse;
+  font-size: 0.85em;
+  text-align: left;
+}
+section th, section td {
+  border: 1px solid #d0d7de;
+  padding: 0.45em 0.8em;
+  text-align: left;
+  vertical-align: top;
+  background: #ffffff;
+}
+section th { background: #f6f8fa; font-weight: 700; }
+section tr:nth-child(2n) td { background: #f6f8fa; }
+
+/* tables whose cells are sentences (pros/cons, no-go) */
+section.dense table { font-size: 0.72em; }
+section.dense th, section.dense td { padding: 0.45em 0.65em; }
+
+/* numbered rules / guardrails */
+section.rules ol {
+  text-align: left;
+  font-size: 0.8em;
+  max-width: 1050px;
+  margin: 0.3em auto 0;
+  line-height: 1.35;
+}
+section.rules li { margin: 0.25em 0; }
+section.rules strong { color: #1F3A5F; }
+
+/* title slide */
+section.title h1 { font-size: 1.7em; }
+section.title p { color: #3D5A80; }

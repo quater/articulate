@@ -1,0 +1,97 @@
+# Scene list: the single source for the video, the deck and the document version.
+# Rules: style/STYLE-GUIDE.md. Worked examples: examples/direct/ (default), examples/metaphor/
+# Build:  ./art build <project>        (or step by step: pictures, voice, video, deck, docs)
+
+title: "{The idea in one short line}"
+key_message: "{The one sentence the audience must leave with}"
+audience: "{Who, and what they already know}"
+approach: direct                 # direct (default): pictures show the real things, with short name tags
+                                 # metaphor: ONLY when the user explicitly asks for a metaphor or analogy
+                                 #   (explainer-metaphor skill); then also set
+                                 #   metaphor_request: "{the user's words asking for it}"  (required: ./art will not build a metaphor without it)
+                                 #   metaphor: "{one line}"  and a full mapping below
+style: house                     # the look: a folder under styles/ (./art style list)
+
+voice:
+  model: en_GB-cori-high         # any Piper voice: ./art voices <name>
+  pace: 1.1                      # >1 is slower; about 140 words per minute is the target
+
+pronounce: {}                    # text-to-speech fixes, e.g. {GitHub: "Git Hub", SQL: "sequel"}
+
+icons: []                        # objects to export as 320 px icons for documents, e.g. [padlock, document:ok]
+
+video:
+  layout: stage                  # stage: title / picture / caption like a slide | overlay: full-bleed picture
+                                 #   (overlay: keep the top ~100 and bottom ~150 canvas units free of key objects)
+  subtitles: file                # file: out/narration.srt | burn: narration drawn on screen
+
+mapping:                         # legend: each real thing is always drawn as the same object
+                                 #   (optional for direct, required for metaphor)
+  - {real: "{real thing}", object: "{how it is shown}", drawn_as: "{artkit function or description}"}
+
+scenes:
+  # id        stable kebab-case name: names the picture function (dashes -> underscores),
+  #            the files and the recordings (<id>_<n>.m4a). Order in this list = order in the video.
+  # role      title | today | pain | turning-point | tomorrow | how-it-works | what-changes
+  #            (decisions also: options | pros-cons | paths | no-go | sequence)
+  # layout    title | picture | picture-wide (diagram, no caption) | table | rules
+  # caption   <= 85 characters; makes the point without the picture
+  # alt       one literal sentence describing the picture (documents, accessibility)
+  # build     the picture's layer() steps, in reveal order:
+  #             step: layer name   at: sentence index (+fraction: 1.5 = halfway through sentence 1)
+  #             motion: fade (default) | draw | draw-down | draw-up | draw-left | pulse (the accent) | slide | none
+  #             optional: what (for the storyboard), dur, delay, out (fade out again at), from [dx, dy] (slide)
+  # talk      speaker notes, 3-6 sentences: orient in the picture first, then the argument
+  # narration spoken lines (15-25 words per scene). A line can be {text: "...", say: "..."} to fix pronunciation.
+  # source    where in the source material this scene's facts come from, e.g. "§4" or "slide 7" (policies: always)
+  # hold      extra seconds at the end of the scene (optional); caption_at: when the caption appears (optional)
+  # lead      extra seconds of silence before the first sentence (optional; e.g. 1 on the opening scene)
+  # rules     items: [["Bold rule", "one sentence"], ...]; add a third element ok | bad | warn for do/don't lists
+
+  - id: title
+    role: title
+    layout: title
+    title: "{The idea in one short line}"
+    caption: "{Subtitle: the promise, <= 85 characters}"
+    alt: "{One literal sentence describing the picture}"
+    build:
+      - {step: before, what: "{left half}", at: 0}
+      - {step: arrow, what: "orange arrow", at: 0.6, motion: draw}
+      - {step: after, what: "{right half}", at: 0.8}
+    talk: >-
+      {What the two halves of the picture show, then the promise.}
+    narration:
+      - "{Hook sentence.}"
+
+  - id: today
+    role: today
+    layout: picture
+    title: "Today: {the current situation, in the metaphor}"
+    caption: "{What is true today, one plain sentence}"
+    alt: "{…}"
+    build:
+      - {step: scene, what: "{main subject}", at: 0}
+      - {step: problem, what: "{the problem detail}", at: 1}
+    talk: >-
+      {Orient in the picture, then make the point.}
+    narration:
+      - "{Orient in the picture.}"
+      - "{Make the point.}"
+
+  - id: what-changes
+    role: what-changes
+    layout: table
+    title: "What changes"
+    table:
+      header: ["", "Today", "Tomorrow"]
+      rows:
+        - ["{Aspect 1}", "{today}", "{tomorrow}"]
+        - ["{Aspect 2}", "{today}", "{tomorrow}"]
+    build:
+      - {step: row-1, at: 0}
+      - {step: row-2, at: 1}
+    talk: >-
+      If you remember one thing: {the takeaway}.
+    narration:
+      - "{Aspect 1, spoken.}"
+      - "{Aspect 2, spoken.}"

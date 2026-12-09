@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Entry point: ./art <command> ...   (./art --help for the list)
+# Runs inside the Nix dev shell (flake.nix) so every tool is available. Already in it
+# (direnv or `nix develop`): runs directly. No Nix on this machine: runs with the tools
+# installed on the system (unsupported; see README, "Setup").
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}"
+if [ -n "${IN_NIX_SHELL:-}" ]; then
+  exec python3 -m articulate "$@"
+fi
+if command -v nix >/dev/null 2>&1; then
+  exec nix --extra-experimental-features "nix-command flakes" develop "$ROOT" --quiet -c python3 -m articulate "$@"
+fi
+exec python3 -m articulate "$@"

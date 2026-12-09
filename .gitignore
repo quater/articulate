@@ -1,0 +1,20 @@
+# your own explainers stay on your machine (projects/<name>/)
+projects/*
+!projects/.gitkeep
+# except the showcase explainer the README shows
+!projects/make-an-explainer-video/
+# rendered output of the worked examples (rebuild with ./art build examples/<name>)
+examples/*/out/
+examples/*/.build/
+# downloaded TTS voices (./art voices)
+voices/*.onnx
+voices/*.onnx.json
+voices/*.part
+.direnv/
+__pycache__/
+.build/
+tmp/
+# your own voice: training recordings, datasets and models (./art my-voice)
+voices/personal/
+# brand fonts that may not be shared (styles/<name>/fonts/local/)
+styles/*/fonts/local/

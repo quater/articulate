@@ -1,0 +1,46 @@
+# Style "art": Australian Retirement Trust.
+# Values from the ART Brand Portal (Guidelines: Colours, Typography, Iconography, Logo),
+# read 9 December 2026; see GUIDE.md for the rules and sources.
+#   ./art style preview art      palette sheet, catalogue and prompts in .build/style-art/
+name: art
+description: "Australian Retirement Trust: True Blue pictures with a Living Coral pop on white; Merriweather headings, Noto Sans text"
+
+# ART hero icons are solid True Blue shapes with a coral pop, so True Blue is the primary role.
+colours:
+  navy:     "#0051FF"   # True Blue (hero colour): the organisation, outlines, primary text
+  navy3:    "#1C355E"   # Deep Blue: dark detail and shade
+  teal:     "#1C355E"   # Deep Blue: positive, the good path, what is provided
+  teal_l:   "#A1D0F9"   # Sky Blue: glass, screens, light fills
+  orange:   "#F24E49"   # Living Coral: THE accent, the "pop of coral" (at most two per picture)
+  orange_l: "#EECBBC"   # Salmon: soft accent, trails and halos (see GUIDE.md, Colours)
+  bg:       "#FFFFFF"   # Pure White: ART is white-dominant
+  inside:   "#D1F2FF"   # Clear Blue background: "inside" zones, panels
+  grey_l:   "#F2F2F2"   # Seagull Grey background: floors, panels
+  ground:   "#F2F2F2"   # Seagull Grey: outdoor ground (ART has no green)
+  ok:       "#19A5A4"   # ART alert "low attention" (success) icon colour
+  bad:      "#BB261A"   # ART alert "high attention" (error) icon colour
+  # navy2 and the remaining roles follow their parent role or keep the house values.
+
+text:
+  title:    "#0051FF"   # headings: True Blue
+  subtitle: "#1C355E"   # subheadings: Deep Blue
+  body:     "#333333"   # body text: Charcoal Grey
+
+# Noto Sans (body, pictures) and Merriweather (headings), both SIL Open Font License
+# (fonts/OFL-NotoSans.txt, fonts/OFL-Merriweather.txt), so they may be committed.
+font:
+  family: Noto Sans
+  files:
+    Regular:  fonts/NotoSans-Regular.ttf
+    Medium:   fonts/NotoSans-Medium.ttf
+    SemiBold: fonts/NotoSans-SemiBold.ttf
+    Bold:     fonts/NotoSans-Bold.ttf
+  headings:
+    family: Merriweather
+    files:
+      Regular: fonts/Merriweather-Regular.ttf
+      Bold:    fonts/Merriweather-Bold.ttf
+
+# The official Preferred logo (3-line stacked, True Blue RGB) from the Brand Portal's Logo library.
+# 56 px high = about 156 px wide (minimum 110 px).
+logo: {file: logo.svg, on: all, position: top right, height: 56}

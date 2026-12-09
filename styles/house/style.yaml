@@ -1,0 +1,53 @@
+# The house style: calm, flat navy/teal pictures with one orange accent, Inter.
+# This file lists every setting with the house values, so it doubles as the reference
+# for new styles (./art style new <name> copies templates/style/).
+# How pictures and icons are designed (shapes, roles, icons): style/STYLE-GUIDE.md §4.
+# They are drawn with these house colours and recoloured into the active style when rendered.
+name: house
+description: "Flat navy/teal pictures with one orange accent; Inter (the original articulate look)"
+
+# Colour roles. Pictures are drawn with these roles; a style gives each role its own colour.
+# Shades and highlights in the object library follow the role they are closest to.
+colours:
+  navy:     "#1F3A5F"   # primary: the organisation, its boundaries; outlines, primary text
+  navy2:    "#3D5A80"   # secondary buildings; our own people in a role
+  navy3:    "#2B4466"   # dark detail: brick lines, dark windows, shade
+  teal:     "#2A9D8F"   # positive: the good path, what is provided, healthy capacity
+  teal_l:   "#8FD3C9"   # light positive: glass, screens, light accents
+  orange:   "#F28C28"   # THE accent: the one thing that matters most (at most two per picture)
+  orange_l: "#FFD3A3"   # soft accent: trails, halos
+  bg:       "#F7F9FB"   # picture background
+  grey_l:   "#E2E8F0"   # floors, panels
+  grey:     "#CBD5E1"   # dividers, paper lines
+  grey_d:   "#64748B"   # secondary text, fences, cables
+  metal:    "#94A3B8"   # metal keys and tools, old/legacy things
+  white:    "#FFFFFF"
+  ground:   "#E6F2EC"   # outdoor ground, "outside"
+  inside:   "#E6EBF2"   # "inside" zone
+  wood:     "#C9A27E"   # boxes, benches, shacks
+  wood_d:   "#A47E5C"
+  lit:      "#FFD98E"   # lit windows
+  ok:       "#3DBE6A"   # pass, admitted, do
+  bad:      "#D9534F"   # fail, rejected, don't
+  skin:     "#F2D3B3"   # one neutral tone for every head
+  team1:    "#2A9D8F"   # team colours, in order of use
+  team2:    "#7C6FD0"
+  team3:    "#6BBF59"
+  team4:    "#E07A9B"
+  team5:    "#E9B949"
+  team6:    "#4F8FD6"
+
+# Text the engine sets itself (video titles and captions, deck headings and body text)
+text:
+  title:    "#224466"
+  body:     "#24292F"
+  subtitle: "#3D5A80"
+  muted:    "#64748B"
+
+# Font for pictures, video text and the deck. Inter ships in fonts/.
+font:
+  family: Inter
+  files: {}             # e.g. {Regular: fonts/Brand-Regular.ttf, Medium: ..., SemiBold: ..., Bold: ...}
+  # headings: {family: Brand Serif, files: {Regular: ..., Bold: ...}}   optional: video titles and deck headings
+
+logo: {}                # e.g. {file: logo.svg, on: title, position: top right, height: 56}  (deck and video)
